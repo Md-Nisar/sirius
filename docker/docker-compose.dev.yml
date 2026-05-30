@@ -1,0 +1,23 @@
+# Dev overlay: MySQL only — run backend/frontend locally for hot reload.
+services:
+  mysql:
+    image: mysql:9.0
+    container_name: sirius-mysql-dev
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: sirius_root
+      MYSQL_DATABASE: sirius
+      MYSQL_USER: sirius
+      MYSQL_PASSWORD: sirius_dev
+    volumes:
+      - mysql_dev_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-psirius_root"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  mysql_dev_data:

@@ -1,0 +1,5 @@
+sirius:
+  jwt:
+    secret: test-secret-key-minimum-32-characters-long
+    access-expiration-ms: 900000
+    refresh-expiration-ms: 604800000

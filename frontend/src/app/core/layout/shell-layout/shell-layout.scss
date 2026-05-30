@@ -1,0 +1,30 @@
+.shell {
+  height: 100vh;
+}
+
+.shell-sidenav {
+  width: 240px;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 500;
+  padding: 1rem;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.content {
+  padding: 1.5rem;
+}
+
+.user-label {
+  margin-right: 1rem;
+  font-size: 0.875rem;
+}
+
+a.active {
+  font-weight: 500;
+}

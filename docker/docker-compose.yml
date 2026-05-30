@@ -1,0 +1,54 @@
+services:
+  mysql:
+    image: mysql:9.0
+    container_name: sirius-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-sirius_root}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-sirius}
+      MYSQL_USER: ${MYSQL_USER:-sirius}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-sirius_dev}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-sirius_root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: sirius-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: ${MYSQL_DATABASE:-sirius}
+      DB_USER: ${MYSQL_USER:-sirius}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-sirius_dev}
+      JWT_SECRET: ${JWT_SECRET:-change-me-to-a-256-bit-secret-in-production-min-32-chars}
+    ports:
+      - "8090:8090"
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: sirius-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+
+volumes:
+  mysql_data:

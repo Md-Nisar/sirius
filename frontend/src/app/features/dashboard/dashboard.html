@@ -1,0 +1,12 @@
+<h1>Welcome, {{ auth.currentUser()?.firstName }}</h1>
+
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Dashboard</mat-card-title>
+    <mat-card-subtitle>Role-based widgets will appear here</mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <p>Roles: {{ auth.roles().join(', ') || 'none' }}</p>
+    <p>Backend health: {{ apiStatus }}</p>
+  </mat-card-content>
+</mat-card>
